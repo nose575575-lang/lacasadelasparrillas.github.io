@@ -1,0 +1,751 @@
+img src="path" alt="alt" title="title" /><!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La casa de las parrillas - Calidad y Tradición</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #ff6b35;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-buttons {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .whatsapp-btn {
+            background: #25d366;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+        }
+
+        .whatsapp-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+        }
+
+        .facebook-btn {
+            background: #1877f2;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(24, 119, 242, 0.3);
+        }
+
+        .facebook-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(24, 119, 242, 0.4);
+        }
+
+        .instagram-btn {
+            background: linear-gradient(45deg, #f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(225, 48, 108, 0.3);
+        }
+
+        .instagram-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(225, 48, 108, 0.4);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+            padding: 150px 0 80px;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="2" fill="rgba(255,255,255,0.1)"/></svg>') repeat;
+            animation: float 20s infinite linear;
+        }
+
+        @keyframes float {
+            0% { transform: translateX(-50px) translateY(-50px); }
+            100% { transform: translateX(50px) translateY(50px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            animation: slideInUp 1s ease-out;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            animation: slideInUp 1s ease-out 0.2s both;
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Products Section */
+        .products {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #333;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(135deg, #ff6b35, #f7931e);
+            border-radius: 2px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(45deg, #f0f0f0, #e0e0e0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            color: #666;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.1);
+        }
+
+        .product-info {
+            padding: 1.2rem;
+        }
+
+        .product-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: #333;
+            font-weight: bold;
+        }
+
+        .product-price {
+            font-size: 1.6rem;
+            color: #ff6b35;
+            font-weight: bold;
+            margin-bottom: 0.8rem;
+        }
+
+        .product-description {
+            color: #666;
+            margin-bottom: 1rem;
+            line-height: 1.4;
+            font-size: 0.9rem;
+        }
+
+        .buy-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #25d366, #20c55a);
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: block;
+            text-align: center;
+        }
+
+        .buy-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.3);
+        }
+
+        /* Features Section */
+        .features {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-title {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: #333;
+            font-weight: bold;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .contact-info {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 3rem;
+            border-radius: 20px;
+            max-width: 600px;
+            margin: 2rem auto;
+        }
+
+        .phone-number {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            color: #25d366;
+        }
+
+        .social-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        .whatsapp-big {
+            background: #25d366;
+            color: white;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1.3rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(37, 211, 102, 0.3);
+        }
+
+        .whatsapp-big:hover {
+            transform: scale(1.1);
+            box-shadow: 0 10px 30px rgba(37, 211, 102, 0.4);
+        }
+
+        .facebook-big {
+            background: #1877f2;
+            color: white;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1.3rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(24, 119, 242, 0.3);
+        }
+
+        .facebook-big:hover {
+            transform: scale(1.1);
+            box-shadow: 0 10px 30px rgba(24, 119, 242, 0.4);
+        }
+
+        .instagram-big {
+            background: linear-gradient(45deg, #f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%);
+            color: white;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1.3rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(225, 48, 108, 0.3);
+        }
+
+        .instagram-big:hover {
+            transform: scale(1.1);
+            box-shadow: 0 10px 30px rgba(225, 48, 108, 0.4);
+        }
+
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .product-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 900px) {
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .logo {
+                font-size: 1.5rem;
+            }
+
+            .header-buttons {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .header-buttons a {
+                font-size: 0.9rem;
+                padding: 10px 20px;
+            }
+
+            .social-buttons {
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .product-grid {
+                gap: 1rem;
+            }
+            
+            .product-card {
+                margin-bottom: 1rem;
+            }
+        }
+
+        /* WhatsApp Float Button */
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 20px;
+            right: 20px;
+            background-color: #25d366;
+            color: #FFF;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 3px #999;
+            z-index: 1000;
+            animation: bounce 2s infinite;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-10px);
+            }
+            60% {
+                transform: translateY(-5px);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <div class="logo">🔥 La casa de las parrillas</div>
+            <div class="header-buttons">
+                <a href="https://www.facebook.com/share/1QeorXY6RB/" class="facebook-btn" target="_blank">
+                    📘 Facebook
+                </a>
+                <a href="https://www.instagram.com/lacas_adelasparrillas?igsh=YzljYTk1ODg3Zg==" class="instagram-btn" target="_blank">
+                    📷 Instagram
+                </a>
+                <a href="https://wa.me/593985853710?text=Hola,%20me%20interesan%20sus%20fogones" class="whatsapp-btn" target="_blank">
+                    📱 WhatsApp: 0985853710
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Fogones de Calidad</h1>
+                <p>Tradición y durabilidad para tu cocina. Los mejores fogones al mejor precio.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products">
+        <div class="container">
+            <h2 class="section-title">Nuestros Fogones</h2>
+            <div class="product-grid">
+                <!-- Producto 1 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://lh3.googleusercontent.com/d/1PkZ_be63fHH6vVt1LXzuH8dEQ2xOYBVh" alt="Fogón Extra Grande - Parrilla de alta calidad"/>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Fogón Extra Grande</h3>
+                        <div class="product-price">$40</div>
+                        <p class="product-description">Fogón parrillero de acero resistente, ideal para asados y reuniones. Estructura estable y parrilla amplia.</p>
+                        <a href="https://api.whatsapp.com/send/?phone=593985853710&text=Me+interesa+el+Fogón+Extra+Grande+de+%2440" class="buy-btn" target="_blank">
+                            💬 Consultar por WhatsApp
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Producto 2 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://lh3.googleusercontent.com/d/1dGoKSOgjX9fJNJAzMU7y4oA2_iZ1lCaH" alt="Fogón de plancha - Parrilla industrial"/>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Fogón de Plancha</h3>
+                        <div class="product-price">$25</div>
+                        <p class="product-description">Tamaño perfecto para familias. Excelente relación calidad-precio.</p>
+                        <a href="https://api.whatsapp.com/send/?phone=593985853710&text=Me+interesa+el+Fogón+de+Plancha+de+%2425" class="buy-btn" target="_blank">
+                            💬 Consultar por WhatsApp
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Productos 3-16 -->
+          <div class="product-card">
+    <div class="product-image">
+        <img src="https://i.imgur.com/8eZoqhV.jpg" alt="Fogón Mediano"/>
+    </div>
+    <div class="product-info">
+        <h3 class="product-title">Salchicha "Pequeño"</h3>
+        <div class="product-price">$12</div>
+        <p class="product-description">Diseño compacto y resistente. Ideal para espacios pequeños y fácil de transportar.</p>
+        <a href="https://api.whatsapp.com/send/?phone=593985853710&text=Me+interesa+el+Fogón+Salchicha+Pequeño+de+%2412" class="buy-btn" target="_blank">
+            💬 Consultar por WhatsApp
+        </a>
+    </div>
+</div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://i.imgur.com/5aXDZoO.jpg" alt="Fogón Compacto"/>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Salchicha de lata "Pequeño"</h3>
+                        <div class="product-price">$15</div>
+                        <p class="product-description">Ideal para balcones y espacios reducidos. Fácil almacenamiento sin sacrificar funcionalidad.</p>
+                        <a href="https://api.whatsapp.com/send/?phone=593985853710&text=Me%20interesa%20la%20Salchicha%20de%20lata%20%22Peque%C3%B1o%22%20%2415" class="buy-btn" target="_blank">
+                            💬 Consultar por WhatsApp
+                        </a>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://i.imgur.com/5W3G0Px.jpg" alt="Fogón Premium"/>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Salchicha de lata           "Grande"</h3>
+                        <div class="product-price">$20</div>
+                        <p class="product-description">Perfecto para camping y picnics. Ligero y fácil de transportar sin perder eficiencia.</p>
+                        <a href="https://api.whatsapp.com/send/?phone=593985853710&text=Me+interesa+el+Fogón+Salchicha+de+lata+Grande+de+%2420" class="buy-btn" target="_blank">
+                            💬 Consultar por WhatsApp
+                        </a>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://i.imgur.com/TZqF6np.jpg" alt="Fogón Portátil"/>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Fogón Doble Mesa</h3>
+                        <div class="product-price">$30</div>
+                        <p class="product-description">Modelo características avanzadas. Doble mesa.</p>
+                        <a href="https://api.whatsapp.com/send/?phone=593985853710&text=Me+interesa+el+Fogón+Doble+Mesa+de+%2430" class="buy-btn" target="_blank">
+                            💬 Consultar por WhatsApp
+                        </a>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://i.imgur.com/piVpB1R.jpg" alt="Fogón Familiar"/>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Fogón Perfume</h3>
+                        <div class="product-price">$35</div>
+                        <p class="product-description">Diseñado para reuniones familiares. Amplio espacio de cocción y excelente distribución del calor.</p>
+                        <a href="https://api.whatsapp.com/send/?phone=593985853710&text=Me+interesa+el+Fogón+Perfume+de+%2435" class="buy-btn" target="_blank">
+                            💬 Consultar por WhatsApp
+                        </a>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://lh3.googleusercontent.com/d/1dGoKSOgjX9fJNJAzMU7y4oA2_iZ1lCaH" alt="Fogón Industrial"/>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Mas informacion</h3>
+                        <div class="product-price">??????</div>
+                        <p class="product-description">Mas informacion
+                        	en nuestras redes sociales</p>
+                        <a href="https://wa.me/593985853710?text=Hola,%20me%20interesan%20sus%20fogones%20y%20me%20gustaría%20más%20información.%20¿Podrían%20ayudarme%20a%20elegir%20el%20modelo%20perfecto?" class="buy-btn" target="_blank">
+                            💬 Consultar por WhatsApp
+                                       
+                   </a>
+                    </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">¿Por qué elegir nuestros fogones?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🔥</div>
+                    <h3 class="feature-title">Alta Eficiencia</h3>
+                    <p>Máximo aprovechamiento del combustible para un rendimiento óptimo</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💪</div>
+                    <h3 class="feature-title">Durabilidad</h3>
+                    <p>Materiales de primera calidad que garantizan años de uso intensivo</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🚚</div>
+                    <h3 class="feature-title">Entrega Gratis</h3>
+                    <p>Servicio de entrega inmediato en toda la ciudad</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3 class="feature-title">Atención al cliente</h3>
+                    <p>24/7</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+        <!-- Contact Section -->
+    <section class="contact">
+        <div class="container">
+            <h2 class="section-title">Contáctanos</h2>
+            <div class="contact-info">
+                <h3>¡Estamos aquí para ayudarte!</h3>
+                <div class="phone-number">📞 0985853710</div>
+                
+                <div style="margin: 2rem 0; padding: 1.5rem; background: rgba(255,255,255,0.1); border-radius: 15px; backdrop-filter: blur(5px);">
+                    <h4 style="color: #25d366; font-size: 1.3rem; margin-bottom: 1rem;">🕐 Horarios de Atención</h4>
+                    <p style="margin: 0.5rem 0;">📅 Lunes a Viernes: 8:00 AM - 8:00 PM</p>
+                    <p style="margin: 0.5rem 0;">📅 Sábados: 8:00 AM - 6:00 PM</p>
+                    <p style="margin: 0.5rem 0;">📅 Domingos: 9:00 AM - 5:00 PM</p>
+                </div>
+
+                <div style="margin: 2rem 0; padding: 1.5rem; background: rgba(255,255,255,0.1); border-radius: 15px; backdrop-filter: blur(5px);">
+                    <h4 style="color: #ff6b35; font-size: 1.3rem; margin-bottom: 1rem;">🚚 Servicios Disponibles</h4>
+                    <p style="margin: 0.5rem 0;">✅ Entrega a domicilio GRATIS en Guayaquil</p>
+                    <p style="margin: 0.5rem 0;">✅ Asesoramiento personalizado</p>
+                    <p style="margin: 0.5rem 0;">✅ Garantía en todos nuestros productos</p>
+                    <p style="margin: 0.5rem 0;">✅ Soporte técnico especializado</p>
+                </div>
+
+                <div style="margin: 2rem 0; padding: 1.5rem; background: rgba(255,255,255,0.1); border-radius: 15px; backdrop-filter: blur(5px);">
+                    <h4 style="color: #1877f2; font-size: 1.3rem; margin-bottom: 1rem;">💳 Formas de Pago</h4>
+                    <p style="margin: 0.5rem 0;">💵 Efectivo</p>
+                    <p style="margin: 0.5rem 0;">💳 Transferencias bancarias</p>
+                    <p style="margin: 0.5rem 0;">📱 Pago móvil</p>
+                    <p style="margin: 0.5rem 0;">🏪 Pago contra entrega</p>
+                </div>
+
+                <p style="font-size: 1.1rem; margin: 1.5rem 0; color: #fff;">
+                    🔥 <strong>La Casa de las Parrillas</strong> - Tu mejor opción en fogones de calidad<br>
+                    📍 Servicio en toda la ciudad de Guayaquil<br>
+                    ⭐ Más de 5 años de experiencia en el mercado
+                </p>
+
+                <div class="social-buttons">
+                    <a href="https://wa.me/593985853710?text=Hola,%20me%20interesan%20sus%20fogones%20y%20me%20gustaría%20más%20información.%20¿Podrían%20ayudarme%20a%20elegir%20el%20modelo%20perfecto?" class="whatsapp-big" target="_blank">
+                        📱 Escribir por WhatsApp
+                    </a>
+                    <a href="https://www.facebook.com/share/1QeorXY6RB/" class="facebook-big" target="_blank">
+                        📘 Síguenos en Facebook
+                    </a>
+                    <a href="https://www.instagram.com/lacas_adelasparrillas?igsh=YzljYTk1ODg3Zg==" class="instagram-big" target="_blank">
+                        📷 Síguenos en Instagram
+                    </a>
+                </div>
+
+                <div style="margin-top: 2rem; padding: 1rem; border-top: 2px solid rgba(255,255,255,0.3);">
+                    <p style="font-size: 0.9rem; opacity: 0.9;">
+                        💬 <strong>¿Tienes dudas?</strong> No dudes en contactarnos por cualquiera de nuestros canales.<br>
+                        Nuestro equipo de expertos está listo para asesorarte y encontrar el fogón perfecto para tus necesidades.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 La casa de las parrillas. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/593985853710" class="whatsapp-float" target="_blank">
+        📱
+    </a>
+</body>
+</html>           
